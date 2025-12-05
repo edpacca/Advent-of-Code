@@ -13,6 +13,7 @@ split_index = data.index("")
 fresh_ingredient_ranges = [parse_range(range) for range in data[:split_index]]
 available_ingredients = [int(v) for v in data[split_index + 1:]]
 
+@timeit
 def process_data():
     split_index = data.index("")
     fresh_ingredient_ranges = data[:split_index]
@@ -59,6 +60,7 @@ def remove_overlaps(range_list: list[tuple[int, int]]) -> list[tuple[int, int]]:
 def tuple_str(tup: tuple[int, int]) -> str:
     return f"{tup[0]:<17} {tup[1]:<17}"
 
+@timeit
 def part2():
     no_overlaps = remove_overlaps(fresh_ingredient_ranges)
     total = 0
@@ -69,6 +71,7 @@ def part2():
     print(total)
 
 def main():
+    process_data()
     part1() #563
     part2() #338693411431456
 
