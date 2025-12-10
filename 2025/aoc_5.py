@@ -26,14 +26,14 @@ def is_in_range(value: int, value_range: tuple[int, int]) -> bool:
     return value >= value_range[0] and value <= value_range[1]
 
 @timeit
-def part1():
+def part1() -> int:
     fresh_available = 0
     for ingredient in available_ingredients:
         for value_range in fresh_ingredient_ranges:
             if is_in_range(ingredient, value_range):
                 fresh_available += 1
                 break
-    print(fresh_available)
+    return fresh_available
 
 def remove_overlaps(range_list: list[tuple[int, int]]) -> list[tuple[int, int]]:
     sorted_ranges = sorted(range_list, key=lambda x: (x[0], x[1]))
@@ -61,19 +61,21 @@ def tuple_str(tup: tuple[int, int]) -> str:
     return f"{tup[0]:<17} {tup[1]:<17}"
 
 @timeit
-def part2():
+def part2() -> int:
     no_overlaps = remove_overlaps(fresh_ingredient_ranges)
     total = 0
 
     for vrange in no_overlaps:
         total += vrange[1] + 1 - vrange[0]
 
-    print(total)
+    return total
 
 def main():
     process_data()
-    part1() #563
-    part2() #338693411431456
+    ans1 = part1() #563
+    print(ans1, ans1 == 563)
+    ans2 = part2() #338693411431456
+    print(ans2, ans2 == 338693411431456)
 
 if __name__ == "__main__":
     main()

@@ -11,8 +11,10 @@ def part2(data: list[str]):
     pass
 
 def main():
-    part1(data)
-    # part2(data)
+    ans1 = part1(data)
+    print(ans1)
+    ans2 = part2(data)
+    print(ans2)
 
 if __name__ == "__main__":
     main()
